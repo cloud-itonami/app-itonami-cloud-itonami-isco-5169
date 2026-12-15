@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5169
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.personalservicespractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5169")
+  (:iri-base "https://itonami.cloud/ns/personal-services-practice#")
+
+  (class :personal-services-practice/ServiceEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:personal-services-practice/DomainGovernedArtifact])
+    (:primary-key :personal-services-practice/entityId)
+    (:required [:personal-services-practice/entityId :personal-services-practice/patronName :personal-services-practice/serviceCategory :personal-services-practice/scheduledStart :personal-services-practice/scheduledEnd :personal-services-practice/consentObtained :personal-services-practice/engagementFee])
+    (:invariant "For every RobotActionProposal with riskClassification in {high, safety-critical}, there must exist a linked GovernorApprovalRecord where hum")
+    (:meaning "Enforces that no high or safety-critical robot action executes without explicit human sign-off recorded in a GovernorApprovalRecord."))
+
+  (class :personal-services-practice/SanitationTask
+    (:extends [:kotoba/Resource])
+    (:implements [:personal-services-practice/DomainGovernedArtifact])
+    (:primary-key :personal-services-practice/entityId)
+    (:required [:personal-services-practice/entityId :personal-services-practice/taskType :personal-services-practice/equipmentId :personal-services-practice/robotAssigned :personal-services-practice/startedAt :personal-services-practice/completedAt :personal-services-practice/qualityScore])
+    (:invariant "A PatronConsentRecord with isRevoked=true must not have any active ServiceEngagement referencing it; signedAt must always precede any linked")
+    (:meaning "Guarantees that consent records are immutable once signed and that revocation properly terminates associated engagements."))
+
+  (class :personal-services-practice/SupplyInventoryItem
+    (:extends [:kotoba/Resource])
+    (:implements [:personal-services-practice/DomainGovernedArtifact])
+    (:primary-key :personal-services-practice/entityId)
+    (:required [:personal-services-practice/entityId :personal-services-practice/itemName :personal-services-practice/quantityOnHand :personal-services-practice/reorderThreshold :personal-services-practice/unitCost :personal-services-practice/lastRestockedAt])
+    (:invariant "For every SupplyInventoryItem, quantityOnHand must never be negative, and a replenish-supply-inventory action must be available whenever qua")
+    (:meaning "Maintains inventory integrity by ensuring reorder logic fires before stock depletion."))
+
+  (class :personal-services-practice/GovernorApprovalRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:personal-services-practice/DomainGovernedArtifact])
+    (:primary-key :personal-services-practice/entityId)
+    (:required [:personal-services-practice/entityId :personal-services-practice/actionProposalId :personal-services-practice/decisionStatus :personal-services-practice/riskLevel :personal-services-practice/humanSignOffRequired :personal-services-practice/decidedAt :personal-services-practice/rationale])
+    (:invariant "Every RobotActionProposal must be linked to at least one GovernorApprovalRecord, and the record's decidedAt must be after the proposal's sub")
+    (:meaning "Ensures every robot action proposal has a complete, traceable governor decision chain."))
+
+  (class :personal-services-practice/PatronConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:personal-services-practice/DomainGovernedArtifact])
+    (:primary-key :personal-services-practice/entityId)
+    (:required [:personal-services-practice/entityId :personal-services-practice/patronId :personal-services-practice/consentScope :personal-services-practice/signedAt :personal-services-practice/revokedAt :personal-services-practice/isRevoked])
+    (:invariant "A SanitationTask with completedAt set must also have qualityScore populated; startedAt must always precede completedAt.")
+    (:meaning "Validates that sanitation tasks are properly bounded in time and quality-assessed."))
+
+  (class :personal-services-practice/RobotActionProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:personal-services-practice/DomainGovernedArtifact])
+    (:primary-key :personal-services-practice/entityId)
+    (:required [:personal-services-practice/entityId :personal-services-practice/proposedActionType :personal-services-practice/targetEquipmentId :personal-services-practice/riskClassification :personal-services-practice/submittedAt :personal-services-practice/executionAuthorized])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A proposed physical action by the service-support robot that requires governor gating before execution."))
+
+  (relation :personal-services-practice/engagementSanitationTasks
+    (:from :personal-services-practice/ServiceEngagement)
+    (:to :personal-services-practice/SanitationTask)
+    (:foreign-key :personal-services-practice/entityId))
+
+  (relation :personal-services-practice/engagementConsentRecords
+    (:from :personal-services-practice/ServiceEngagement)
+    (:to :personal-services-practice/PatronConsentRecord)
+    (:foreign-key :personal-services-practice/entityId))
+
+  (relation :personal-services-practice/sanitationTaskSupplyItems
+    (:from :personal-services-practice/SanitationTask)
+    (:to :personal-services-practice/SupplyInventoryItem)
+    (:foreign-key :personal-services-practice/entityId))
+
+  (relation :personal-services-practice/robotProposalGovernorApprovals
+    (:from :personal-services-practice/RobotActionProposal)
+    (:to :personal-services-practice/GovernorApprovalRecord)
+    (:foreign-key :personal-services-practice/entityId))
+
+  (relation :personal-services-practice/engagementRobotProposals
+    (:from :personal-services-practice/ServiceEngagement)
+    (:to :personal-services-practice/RobotActionProposal)
+    (:foreign-key :personal-services-practice/entityId))
+
+  (action :personal-services-practice/authorize-sanitation-task
+    (:target :personal-services-practice/SanitationTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Authorizes a sanitation task for robot execution after governor approval is confirmed."))
+
+  (action :personal-services-practice/record-patron-consent
+    (:target :personal-services-practice/PatronConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new patron consent artifact with scope, signature timestamp, and data-handling terms."))
+
+  (action :personal-services-practice/submit-robot-action-proposal
+    (:target :personal-services-practice/RobotActionProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed robot action to the Personal Services Governor for risk classification and gating."))
+
+  (action :personal-services-practice/replenish-supply-inventory
+    (:target :personal-services-practice/SupplyInventoryItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates stock levels and restock timestamp for a supply inventory item when quantity falls below threshold."))
+
+  (action :personal-services-practice/close-service-engagement
+    (:target :personal-services-practice/ServiceEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a service engagement as completed, triggering final audit review and consent retention checks."))
+
+)

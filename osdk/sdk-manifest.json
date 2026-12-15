@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-516-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5169",
+  "ontologySha256": "df46b8e3a815107b8b7b6ca886660e0a577b6a4437a972c7359f11bd3c8350d0",
+  "ontologyMetadataSha256": "3bfcf8303045d6778621109be6eae9fa75632cbffed9f5fb5a3f7efbdd6cb296",
+  "sdkTreeSha256": "126f27e63fe386a1afab3197fe9c4b4035a4f60bc298f2409f76b3b2b1b0e415",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7fcbb1738d3c709a98f5689de9321dd443cafc7bb3495cec6b5913eb6d5defa4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "612c04a371b7a7e2b47b56e6a0679fbd57c186fe24851cf207c72b4d7ef6bca1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "af81ef98db472fbefa4c1565df86bb7784032433ca4fc80b82a4884935071228"
+    },
+    {
+      "path": "sdk/ontology/actions/authorizeSanitationTask.ts",
+      "sha256": "39932ebdb615755182b97ec0e7c34d7892a23b43ff828be8a783c62ecff8e94b"
+    },
+    {
+      "path": "sdk/ontology/actions/closeServiceEngagement.ts",
+      "sha256": "a26d1af0a80dd438570c82ac7c76c9df6b87647edb78414dd45c497e2a56fc27"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPatronConsent.ts",
+      "sha256": "e97d538d34d0f5b047fdf0cab362910318a29683af44b1b18a709e28e725150e"
+    },
+    {
+      "path": "sdk/ontology/actions/replenishSupplyInventory.ts",
+      "sha256": "e3ff8a3524e5c02adbe3ef053714a938b89b6ea85aa733861479c45bf147deb6"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRobotActionProposal.ts",
+      "sha256": "f06eb064822feaf789598b09aa46907a115b6036e7eeebde92d8d77fb50ebb4b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "691a5def170fbfa70c80fd13dfc6f84a477a5a60c3c69a40ebd34310e2fc4e5c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "eb228452efe11e2d139ee9549a1a9049b0ee4e602aca787dc49c650bdf707b99"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorApprovalRecord.ts",
+      "sha256": "be6400a6e1861331dc1f2ac31fddfa736f1505d0caceb7e2abdbb8ca6e11789b"
+    },
+    {
+      "path": "sdk/ontology/objects/PatronConsentRecord.ts",
+      "sha256": "4980e356eb1116387776ef500ed1b604af37d6baaf010c0922a64d7d31be08ed"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotActionProposal.ts",
+      "sha256": "f94b8e1d71468b0ecb086654815f5365219f93689daa19dc6b27f5ca5326086b"
+    },
+    {
+      "path": "sdk/ontology/objects/SanitationTask.ts",
+      "sha256": "e2439374e10bef56792dcb7c612f0f55bfa2a43784ea0ca7ea66867e26550723"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceEngagement.ts",
+      "sha256": "5e07be523dcfea60e1142d3f923d106ab4e69e9aac4c81e838c8238023bacb8f"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyInventoryItem.ts",
+      "sha256": "a7bfebc2bcee3b3be59fe48dd7bfdb5ee4102901dc6092b97471d709010eb2f4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
