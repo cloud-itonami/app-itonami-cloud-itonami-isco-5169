@@ -1,6 +1,6 @@
-export { GovernorApprovalRecord } from './objects/GovernorApprovalRecord.js';
-export { PatronConsentRecord } from './objects/PatronConsentRecord.js';
-export { RobotActionProposal } from './objects/RobotActionProposal.js';
-export { SanitationTask } from './objects/SanitationTask.js';
-export { ServiceEngagement } from './objects/ServiceEngagement.js';
-export { SupplyInventoryItem } from './objects/SupplyInventoryItem.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco5169ConceptNode } from './objects/Isco5169ConceptNode.js';
+export { Isco5169CrosswalkEdge } from './objects/Isco5169CrosswalkEdge.js';
+export { Isco5169Receipt } from './objects/Isco5169Receipt.js';
+export { Isco5169SchemeEntry } from './objects/Isco5169SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,5 +1,3 @@
-export { authorizeSanitationTask } from './actions/authorizeSanitationTask.js';
-export { closeServiceEngagement } from './actions/closeServiceEngagement.js';
-export { recordPatronConsent } from './actions/recordPatronConsent.js';
-export { replenishSupplyInventory } from './actions/replenishSupplyInventory.js';
-export { submitRobotActionProposal } from './actions/submitRobotActionProposal.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

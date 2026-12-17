@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SanitationTask } from './SanitationTask.js';
-import type { PatronConsentRecord } from './PatronConsentRecord.js';
-import type { RobotActionProposal } from './RobotActionProposal.js';
+import type { Isco5169SchemeEntry } from './Isco5169SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceEngagement {
+export namespace Isco5169Receipt {
   export type PropertyKeys =
-    | 'consentObtained'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'engagementFee'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'patronName'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'serviceCategory'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly consentRecords: PatronConsentRecord.ObjectSet;
-    readonly robotProposals: RobotActionProposal.ObjectSet;
-    readonly sanitationTasks: SanitationTask.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5169SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentObtained'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentObtained: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,18 +58,6 @@ export namespace ServiceEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'EngagementFee'
-     */
-    readonly engagementFee: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -85,27 +70,39 @@ export namespace ServiceEngagement {
     /**
      *   property status: active
      *
-     *   display name: 'PatronName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly patronName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCategory'
+     *   display name: 'RootCid'
      */
-    readonly serviceCategory: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace ServiceEngagement {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceEngagement, ServiceEngagement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5169Receipt, Isco5169Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceEngagement.Props = keyof ServiceEngagement.Props,
-  > = $Osdk.Instance<ServiceEngagement, OPTIONS, K>;
+    K extends keyof Isco5169Receipt.Props = keyof Isco5169Receipt.Props,
+  > = $Osdk.Instance<Isco5169Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceEngagement.Props = keyof ServiceEngagement.Props,
+    K extends keyof Isco5169Receipt.Props = keyof Isco5169Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceEngagement extends $ObjectTypeDefinition {
+export interface Isco5169Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceEngagement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco5169Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceEngagement.ObjectSet;
-    props: ServiceEngagement.Props;
-    linksType: ServiceEngagement.Links;
-    strictProps: ServiceEngagement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceEngagement';
-    description: 'A booked personal services engagement between the practice and a patron, tracking scope, schedule, and consent state.';
-    displayName: 'Service Engagement';
+    objectSet: Isco5169Receipt.ObjectSet;
+    props: Isco5169Receipt.Props;
+    linksType: Isco5169Receipt.Links;
+    strictProps: Isco5169Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5169Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5169.';
+    displayName: 'ISCO-5169 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consentRecords: $ObjectMetadata.Link<PatronConsentRecord, true>;
-      robotProposals: $ObjectMetadata.Link<RobotActionProposal, true>;
-      sanitationTasks: $ObjectMetadata.Link<SanitationTask, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco5169SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentObtained'
+       *   display name: 'CanonicalTargetId'
        */
-      consentObtained: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,18 +193,6 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EngagementFee'
-       */
-      engagementFee: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -216,27 +205,39 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PatronName'
+       *   display name: 'OntologyVerificationState'
        */
-      patronName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'ReceiptId'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCategory'
+       *   display name: 'RootCid'
        */
-      serviceCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface ServiceEngagement extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceEngagement';
+    rid: 'ri.Isco5169Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceEngagement = {
+export const Isco5169Receipt = {
   type: 'object',
-  apiName: 'ServiceEngagement',
+  apiName: 'Isco5169Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceEngagement',
+    rid: 'ri.Isco5169Receipt',
   },
-} satisfies ServiceEngagement & { internalDoNotUseMetadata: { rid: string } } as ServiceEngagement;
+} satisfies Isco5169Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5169Receipt;
